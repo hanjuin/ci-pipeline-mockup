@@ -1,11 +1,11 @@
 """First-rung hint for a wrong answer: points at the method, never gives the answer."""
 from __future__ import annotations
 
-from tutor.content import lookup
+from tutor.content import get_question
 
 
 def hint(question_id: str) -> str:
-    q = lookup(question_id)
+    q = get_question(question_id)
     if q is None:
         return "Let's look at the question again."
     if " x " in q["prompt"]:
