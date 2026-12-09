@@ -1,5 +1,5 @@
 """Golden set: the answers the store MUST return. CI fails below 95%."""
-from tutor.content import lookup
+from tutor.content import get_question
 from tutor.grader import grade
 
 GOLDEN = {
@@ -13,7 +13,7 @@ GOLDEN = {
 
 
 def test_golden_set_accuracy_at_least_95_percent():
-    hits = sum(1 for qid, want in GOLDEN.items() if (q := lookup(qid)) and grade(want, q["expected"]))
+    hits = sum(1 for qid, want in GOLDEN.items() if (q := get_question(qid)) and grade(want, q["expected"]))
     accuracy = hits / len(GOLDEN)
     print(f"golden accuracy {accuracy:.0%} ({hits}/{len(GOLDEN)})")
     assert accuracy >= 0.95

@@ -12,6 +12,6 @@ def load(path: Path = CONTENT_FILE) -> dict[str, dict]:
     return {q["id"]: q for q in doc["questions"]}
 
 
-def lookup(question_id: str, questions: dict[str, dict] | None = None) -> dict | None:
+def get_question(question_id: str, questions: dict[str, dict] | None = None) -> dict | None:
     questions = load() if questions is None else questions
     return questions.get(question_id)
