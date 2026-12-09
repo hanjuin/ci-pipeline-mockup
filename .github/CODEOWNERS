@@ -1,0 +1,4 @@
+# Who is asked to review a PR, by path. Last match wins.
+*                 @hanjuin
+/content/         @hanjuin
+/tutor/grader.py  @hanjuin

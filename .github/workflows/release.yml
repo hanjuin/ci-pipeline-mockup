@@ -1,0 +1,19 @@
+# Push a tag like v2027.01.15 on main -> a GitHub Release with notes built from merged PRs.
+# In the real project, the robot deploys only from these tags.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
